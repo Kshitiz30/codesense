@@ -1,0 +1,139 @@
+{
+  "name": "codesense",
+  "displayName": "CodeSense",
+  "description": "AI-powered code explanation and debugging",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/placeholder/codesense"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codesense",
+          "title": "CodeSense",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codesense": [
+        {
+          "id": "codesenseFiles",
+          "name": "Files"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codesense.setup",
+        "title": "Setup: Choose Provider & API Key",
+        "category": "CodeSense",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "codesense.explainFile",
+        "title": "Explain File",
+        "category": "CodeSense"
+      },
+      {
+        "command": "codesense.debugSelection",
+        "title": "Debug Selection",
+        "category": "CodeSense"
+      },
+      {
+        "command": "codesense.refreshFiles",
+        "title": "Refresh",
+        "category": "CodeSense",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codesense.explainFileFromTree",
+        "title": "Explain",
+        "category": "CodeSense",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "codesense.openAndExplain",
+        "title": "Open and Explain",
+        "category": "CodeSense"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codesense.refreshFiles",
+          "when": "view == codesenseFiles",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codesense.explainFileFromTree",
+          "when": "view == codesenseFiles && viewItem == codesenseFile",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeSense",
+      "properties": {
+        "codesense.provider": {
+          "type": "string",
+          "default": "anthropic",
+          "enum": [
+            "anthropic",
+            "openai",
+            "gemini",
+            "groq",
+            "mistral",
+            "cohere",
+            "together",
+            "fireworks",
+            "openrouter"
+          ],
+          "enumDescriptions": [
+            "Anthropic (Claude)",
+            "OpenAI (GPT)",
+            "Google Gemini",
+            "Groq",
+            "Mistral AI",
+            "Cohere",
+            "Together AI",
+            "Fireworks AI",
+            "OpenRouter (100+ models)"
+          ],
+          "description": "AI provider to use for CodeSense commands."
+        },
+        "codesense.apiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "API key for the selected provider. Store securely — do not commit to source control."
+        },
+        "codesense.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model name for the selected provider (e.g. claude-sonnet-4-6, gpt-4o, gemini-2.0-flash)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
